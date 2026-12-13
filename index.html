@@ -6,15 +6,22 @@
 <p id="s"></p>
 <textarea id="t" rows="8" style="width:100%;font-size:16px"></textarea>
 <script>
+function dl(v){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));a.download='jarvis-auth.json';a.click();}
+document.getElementById('t').addEventListener('paste',function(e){
+ var v=(e.clipboardData||window.clipboardData).getData('text');
+ if(v){e.preventDefault();dl(v);document.getElementById('s').textContent='粘贴事件已生成下载，长度 '+v.length;}
+});
 document.getElementById('b').onclick=async function(){
- var s=document.getElementById('s');
+ var s=document.getElementById('s'),t=document.getElementById('t');
  try{
   var v=await navigator.clipboard.readText();
-  if(!v){s.textContent='剪贴板为空';return;}
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));
-  a.download='jarvis-auth.json'; a.click();
-  s.textContent='已生成下载，长度 '+v.length;
- }catch(e){s.textContent='读取剪贴板失败: '+e.message;}
+  if(v){dl(v);s.textContent='已生成下载，长度 '+v.length;return;}
+  s.textContent='剪贴板为空';
+ }catch(e){
+  t.focus();t.value='';
+  var ok=false;try{ok=document.execCommand('paste');}catch(_){}
+  if(ok&&t.value){dl(t.value);s.textContent='旧式粘贴已生成下载，长度 '+t.value.length;}
+  else s.textContent='读取剪贴板失败: '+e.message+'；旧式粘贴结果 '+ok+'，文本框长度 '+t.value.length;
+ }
 };
 </script></body>
