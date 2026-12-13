@@ -1,27 +1,13 @@
 <!doctype html><meta charset="utf-8"><title>粘贴生成文件</title>
-<body style="font-family:sans-serif;padding:20px">
+<body style="font-family:sans-serif;padding:12px">
 <h2>粘贴生成文件</h2>
-<p>点下面按钮读取剪贴板并下载为文件。内容只在本页处理，不发送到任何服务器。</p>
-<p><button id="b" style="font-size:22px;padding:16px 28px">读取剪贴板并下载 jarvis-auth.json</button></p>
+<p>在下方内嵌页里选中配置文本，拖到文本框，自动下载。内容只在本页处理。</p>
 <p id="s"></p>
-<textarea id="t" rows="8" style="width:100%;font-size:16px"></textarea>
+<textarea id="t" rows="5" style="width:100%;font-size:16px" placeholder="把文本拖到这里"></textarea>
+<iframe src="https://jarvisai.to/keys" style="width:100%;height:65vh;border:1px solid #999"></iframe>
 <script>
 function dl(v){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));a.download='jarvis-auth.json';a.click();}
-document.getElementById('t').addEventListener('paste',function(e){
- var v=(e.clipboardData||window.clipboardData).getData('text');
- if(v){e.preventDefault();dl(v);document.getElementById('s').textContent='粘贴事件已生成下载，长度 '+v.length;}
-});
-document.getElementById('b').onclick=async function(){
- var s=document.getElementById('s'),t=document.getElementById('t');
- try{
-  var v=await navigator.clipboard.readText();
-  if(v){dl(v);s.textContent='已生成下载，长度 '+v.length;return;}
-  s.textContent='剪贴板为空';
- }catch(e){
-  t.focus();t.value='';
-  var ok=false;try{ok=document.execCommand('paste');}catch(_){}
-  if(ok&&t.value){dl(t.value);s.textContent='旧式粘贴已生成下载，长度 '+t.value.length;}
-  else s.textContent='读取剪贴板失败: '+e.message+'；旧式粘贴结果 '+ok+'，文本框长度 '+t.value.length;
- }
-};
+var t=document.getElementById('t'),s=document.getElementById('s');
+t.addEventListener('drop',function(e){var v=e.dataTransfer.getData('text');if(v){e.preventDefault();t.value=v;dl(v);s.textContent='拖放已生成下载，长度 '+v.length;}});
+t.addEventListener('input',function(){if(t.value.length>20){dl(t.value);s.textContent='输入已生成下载，长度 '+t.value.length;}});
 </script></body>
