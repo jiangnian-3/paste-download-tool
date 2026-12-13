@@ -1,14 +1,20 @@
 <!doctype html><meta charset="utf-8"><title>粘贴生成文件</title>
 <body style="font-family:sans-serif;padding:20px">
 <h2>粘贴生成文件</h2>
-<p>把复制的 auth.json 粘贴到下面，点下载。内容只在本页处理，不发送到任何服务器。</p>
-<textarea id="t" rows="12" style="width:100%;font-size:16px"></textarea>
-<p><button id="b" style="font-size:20px;padding:12px 24px">下载 jarvis-auth.json</button></p>
+<p>点下面按钮读取剪贴板并下载为文件。内容只在本页处理，不发送到任何服务器。</p>
+<p><button id="b" style="font-size:22px;padding:16px 28px">读取剪贴板并下载 jarvis-auth.json</button></p>
+<p id="s"></p>
+<textarea id="t" rows="8" style="width:100%;font-size:16px"></textarea>
 <script>
-document.getElementById('b').onclick=function(){
- var v=document.getElementById('t').value;
- var a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));
- a.download='jarvis-auth.json'; a.click();
+document.getElementById('b').onclick=async function(){
+ var s=document.getElementById('s');
+ try{
+  var v=await navigator.clipboard.readText();
+  if(!v){s.textContent='剪贴板为空';return;}
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));
+  a.download='jarvis-auth.json'; a.click();
+  s.textContent='已生成下载，长度 '+v.length;
+ }catch(e){s.textContent='读取剪贴板失败: '+e.message;}
 };
 </script></body>
