@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>粘贴生成文件</title>
+<body style="font-family:sans-serif;padding:20px">
+<h2>粘贴生成文件</h2>
+<p>把复制的 auth.json 粘贴到下面，点下载。内容只在本页处理，不发送到任何服务器。</p>
+<textarea id="t" rows="12" style="width:100%;font-size:16px"></textarea>
+<p><button id="b" style="font-size:20px;padding:12px 24px">下载 jarvis-auth.json</button></p>
+<script>
+document.getElementById('b').onclick=function(){
+ var v=document.getElementById('t').value;
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));
+ a.download='jarvis-auth.json'; a.click();
+};
+</script></body>
